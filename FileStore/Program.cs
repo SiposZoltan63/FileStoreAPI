@@ -1,4 +1,7 @@
 
+using FileStore.Models;
+using FileStore.Services.Interfaces;
+using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
 
 namespace FileStore
@@ -9,6 +12,13 @@ namespace FileStore
         {
             var builder = WebApplication.CreateBuilder(args);
 
+            builder.Services.AddDbContext<FilestoreContext>(options =>//DI listába felvétel
+            {
+                options.UseMySQL(builder.Configuration.GetConnectionString("Mysql")!);
+            });
+
+            builder.Services.AddScoped<MemoryStream>();
+            builder.Services.AddScoped<IFileStore, Services.FileStore>(); //DI listába felvétel
             // Add services to the container.
 
             builder.Services.AddControllers();
